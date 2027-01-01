@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="몽글머니">
+  <!-- v12 앱 아이콘: 따뜻한 오트 크림 배경 (꽉 찬 불투명, 투명 모서리 없음) -->
+  <rect width="512" height="512" fill="#f7ede0"/>
+  <!-- 은은한 파스텔 후광 -->
+  <circle cx="256" cy="256" r="204" fill="#fff9f2"/>
+  <!-- 말랑 모찌 몽글 베어 머리 (v11 index.html 의 HEAD_D 실루엣 그대로, 가로 약 68% 차지) -->
+  <g transform="translate(256 256) scale(8.29) translate(0 1.25)">
+    <path d="M0 -14.2 C 1.4 -14.2 2.6 -14.0 3.5 -14.3 C 5.0 -14.9 6.4 -17.0 8.7 -17.6 C 12.4 -18.5 16.6 -16.7 17.6 -13.4 C 18.0 -11.9 17.6 -10.3 17.2 -8.7 C 17.0 -7.7 17.2 -6.4 17.9 -4.7 C 19.0 -2.1 19.9 0.3 19.9 2.4 C 19.9 10.4 11.6 16.0 0 16.0 C -11.6 16.0 -19.9 10.4 -19.9 2.4 C -19.9 0.3 -19.0 -2.1 -17.9 -4.7 C -17.2 -6.4 -17.0 -7.7 -17.2 -8.7 C -17.6 -10.3 -18.0 -11.9 -17.6 -13.4 C -16.6 -16.7 -12.4 -18.5 -8.7 -17.6 C -6.4 -17.0 -5.0 -14.9 -3.5 -14.3 C -2.6 -14.0 -1.4 -14.2 0 -14.2 Z" fill="#f8dcc2" stroke="#94745c" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+    <!-- 발그레 볼터치 글로우 + 로지 볼 -->
+    <ellipse cx="-12.1" cy="4.9" rx="5.4" ry="3.5" fill="#f7c9bd" opacity=".55"/>
+    <ellipse cx="12.1" cy="4.9" rx="5.4" ry="3.5" fill="#f7c9bd" opacity=".55"/>
+    <ellipse cx="-12.1" cy="4.9" rx="3.4" ry="2.1" fill="#f2b3a8" opacity=".9"/>
+    <ellipse cx="12.1" cy="4.9" rx="3.4" ry="2.1" fill="#f2b3a8" opacity=".9"/>
+    <!-- 또랑또랑한 다크 코코아 눈 + 작은 눈반짝 -->
+    <circle cx="-6.6" cy="0.6" r="1.62" fill="#5c4334"/>
+    <circle cx="6.6" cy="0.6" r="1.62" fill="#5c4334"/>
+    <circle cx="-7.05" cy="0.15" r="0.5" fill="#fff6ec"/>
+    <circle cx="6.15" cy="0.15" r="0.5" fill="#fff6ec"/>
+    <!-- 코 · 고양이입 모양 미소 -->
+    <ellipse cx="0" cy="2.3" rx="1.95" ry="1.5" fill="#7a5a45"/>
+    <path d="M0 3.8v.9M0 4.7q-1.9 1.7-3.1 .1M0 4.7q1.9 1.7 3.1 .1" fill="none" stroke="#7a5a45" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

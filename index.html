@@ -1,0 +1,1395 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f7f4ee">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="몽글머니">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=12">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=12">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=12">
+<link rel="icon" type="image/svg+xml" href="icon.svg?v=12">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<title>몽글머니</title>
+<style>
+:root{
+  --bg:#f7f4ee;--paper:#fffefa;--ink:#38352f;--muted:#938d82;--line:#ebe6dc;
+  --accent:#b99d78;--accent2:#eee5d8;--green:#718b76;--red:#bb796d;
+  --saving:#b08d5f;--fab1:#d5ba98;--fab2:#c8a882;--cocoa:#6f5843;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR','Noto Sans CJK KR',sans-serif;-webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+svg.bear{display:block;flex:none}
+.app{max-width:520px;min-height:100dvh;margin:auto;background:var(--bg);padding:env(safe-area-inset-top) 16px calc(152px + env(safe-area-inset-bottom))}
+.top{display:flex;align-items:center;justify-content:space-between;padding:18px 2px 12px}
+.brandwrap{display:flex;align-items:center;gap:10px}
+.brandbear{display:grid;place-items:center}
+.brand{font-size:22px;font-weight:600;letter-spacing:-.02em;line-height:1.1}
+.brand small{display:block;font-size:10px;color:var(--muted);letter-spacing:2px;margin-top:3px;font-weight:500}
+.gear{border:1px solid var(--line);background:var(--paper);border-radius:14px;width:42px;height:42px;font-size:17px;display:grid;place-items:center;box-shadow:0 2px 8px #59472a0a}
+.monthline{display:flex;align-items:center;justify-content:space-between;margin:8px 0 14px}
+.monthline button{border:0;background:none;font-size:24px;color:var(--muted);width:40px;height:40px;border-radius:50%}
+.monthline button:active{background:var(--accent2)}
+.month{font-weight:600;font-size:18px;letter-spacing:-.02em}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:18px;margin-bottom:13px;box-shadow:0 3px 14px #59472a08}
+.heroval{font-size:32px;font-weight:600;letter-spacing:-.02em;line-height:1.15;font-variant-numeric:tabular-nums;margin:0 0 14px}
+.subrow{display:flex;align-items:center;justify-content:space-between;gap:5px;border-top:1px solid var(--line);padding-top:12px}
+.subitem{display:flex;align-items:baseline;gap:4px;min-width:0;white-space:nowrap}
+.subitem em{font-style:normal;font-size:10.5px;color:var(--muted);font-weight:500}
+.subitem b{font-size:11.5px;font-weight:600;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.subitem b.negative{color:var(--red)}
+.subdiv{width:1px;height:10px;background:#e4ddd0;flex:none}
+.summary3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;align-items:start}
+.sumcell{min-width:0;padding:2px 6px}
+.sumcell:first-child{padding-left:0}
+.sumcell+.sumcell{border-left:1px solid var(--line);padding-left:9px}
+.sumlabel{font-size:11.5px;color:var(--muted);margin-bottom:6px;font-weight:500}
+.sumval{font-size:clamp(14px,4.1vw,17px);font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.income{color:var(--green)}.expense{color:var(--red)}.saving{color:var(--saving)}
+.balance{border-top:1px solid var(--line);margin-top:14px;padding-top:13px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.balancelabel{display:flex;flex-direction:column;gap:2px}
+.formula{font-size:10.5px;color:var(--muted);font-weight:400}
+.balance strong{font-size:22px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.balance strong.negative{color:var(--red)}
+.sectiontitle{font-size:15px;font-weight:600;letter-spacing:-.02em;margin:3px 0 13px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.tx{display:flex;align-items:center;gap:11px;width:100%;padding:11px 0;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;border-radius:0}
+.tx:last-child{border-bottom:0;padding-bottom:3px}
+.tx:active{background:#faf7f1}
+.txicon{line-height:0;flex:none}
+.txmain{flex:1;min-width:0}
+.txmain strong{font-size:14px;font-weight:500;letter-spacing:-.01em;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.txmain small{display:block;color:var(--muted);font-size:11px;font-weight:400;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.recurbadge{display:inline-block;margin-left:4px;padding:1px 5px;border-radius:6px;background:#f5ecdd;color:#a9855a;font-size:10px;font-weight:500;letter-spacing:-.01em;vertical-align:1px;line-height:1.45}
+.txamt{font-size:14px;font-weight:600;letter-spacing:-.01em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.muted{color:var(--muted);font-size:12px}
+.empty{text-align:center;color:var(--muted);padding:10px 5px 14px;font-size:13px}
+.empty svg{display:block;margin:0 auto 6px}
+.emptytitle{font-size:13.5px;font-weight:500;color:#a59c8f;letter-spacing:-.01em}
+.emptysub{font-size:12px;color:#b6ad9f;margin-top:5px}
+.fab{position:fixed;z-index:6;bottom:calc(78px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:56px;height:56px;border:0;border-radius:50%;background:linear-gradient(180deg,var(--fab1),var(--fab2));color:#fff;display:grid;place-items:center;padding:0;box-shadow:0 8px 20px #a98c6740,0 2px 6px #a98c6726,inset 0 1px 0 #ffffff55;transition:transform .12s ease,box-shadow .12s ease}
+.fab:active{transform:translateX(-50%) scale(.92);box-shadow:0 4px 12px #a98c6738}
+.fab.inline{position:static;transform:none;margin:2px auto 14px}
+.fab.inline:active{transform:scale(.92)}
+.fabrow{display:flex;justify-content:center}
+.tabs{position:fixed;z-index:5;bottom:calc(10px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(488px,calc(100% - 24px));background:#fffefaf5;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:28px;display:grid;grid-template-columns:repeat(3,1fr);padding:7px 8px;box-shadow:0 8px 24px #59472a14}
+.tab{border:0;background:none;color:#b0a698;padding:0;display:flex;align-items:center;justify-content:center;border-radius:20px}
+.tabicon{width:58px;height:40px;border-radius:20px;display:grid;place-items:center;transition:background .15s ease}
+.tabicon svg{width:24px;height:24px;display:block}
+.tab.active{color:#7e644d}
+.tab.active .tabicon{background:#f0e5d7}
+.field{margin:13px 0}
+.field label{display:block;font-size:12px;color:var(--muted);margin-bottom:7px;font-weight:500}
+.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);background:#fff;border-radius:12px;padding:13px;color:var(--ink);outline:none;min-height:46px}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--accent)}
+.typepick{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.typepick button{border:1px solid var(--line);background:#fff;border-radius:12px;padding:11px;font-weight:500;color:var(--muted)}
+.typepick button.sel{background:var(--accent2);border-color:var(--accent);font-weight:600;color:var(--cocoa)}
+.catgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.cattile{display:flex;flex-direction:column;align-items:center;gap:4px;border:1px solid transparent;background:transparent;border-radius:16px;padding:7px 2px 7px;font-size:11.5px;font-weight:500;color:#80776a;line-height:1.2;text-align:center;min-width:0;transition:transform .1s ease,background .12s ease}
+.cattile span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cattile:active{transform:scale(.96)}
+.cattile.sel{background:var(--accent2);border-color:var(--accent);color:var(--cocoa)}
+.primary{width:100%;border:0;background:var(--accent);color:#fff;border-radius:14px;padding:14px;font-weight:600;letter-spacing:-.01em;box-shadow:0 4px 12px #b99d7833}
+.primary:active{filter:brightness(.97)}
+.secondary{border:1px solid var(--line);background:#fff;border-radius:12px;padding:9px 13px;color:var(--ink);font-weight:500;font-size:13px}
+.wide{width:100%;margin-top:9px;padding:13px}
+.danger{color:var(--red)}
+.calhead,.calgrid{display:grid;grid-template-columns:repeat(7,1fr);text-align:center}
+.calhead{margin-bottom:4px}
+.calhead span{font-size:11.5px;font-weight:500;color:#9a9185;padding:6px 0}
+.calhead span.sun{color:#d29489}
+.calhead span.sat{color:#849fb8}
+.day{min-height:48px;border:0;background:transparent;border-radius:16px;font-size:13.5px;position:relative;color:#877e72;padding:0;font-variant-numeric:tabular-nums}
+.day i{display:block;width:4px;height:4px;border-radius:50%;background:#c9a882;margin:3px auto 0}
+.day.today{font-weight:600;color:#8a6c4f}
+.day.chosen{background:#f2e6d8;color:var(--cocoa);font-weight:600}
+.day:active{background:#f6eee4}
+.daytitle{font-size:15px;font-weight:600;padding-bottom:11px;border-bottom:1px solid var(--line);margin-bottom:2px;letter-spacing:-.02em}
+.cathead{display:flex;align-items:center;gap:9px;width:100%;border:0;background:none;padding:5px 0;text-align:left;border-radius:10px}
+.cathead:active{background:#faf7f1}
+.catrowicon{line-height:0;flex:none}
+.catrowname{flex:1;font-size:13.5px;font-weight:500;min-width:0}
+.catrowpct{font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.catrowamt{font-size:13.5px;font-weight:600;letter-spacing:-.01em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.chev{width:15px;height:15px;flex:none;color:#bbb0a1;transition:transform .18s ease}
+.cathead.collapsed .chev{transform:rotate(-90deg)}
+.bar{height:7px;background:#f1ece3;border-radius:9px;overflow:hidden;margin:6px 0 13px}
+.bar span{display:block;height:100%;border-radius:9px}
+.catblock{margin-bottom:13px}
+.catblock .bar{margin:5px 0 0}
+.catblock:last-child{margin-bottom:1px}
+.sublist{margin:8px 0 1px 12px;padding-left:12px;border-left:1.5px solid #eee7db;display:flex;flex-direction:column;gap:7px}
+.subline{display:flex;align-items:center;gap:7px}
+.sn{flex:0 1 auto;min-width:0;max-width:92px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;font-weight:500;color:#857b6e}
+.strack{flex:1;min-width:16px;height:4px;border-radius:4px;background:#f3eee5;overflow:hidden}
+.strack i{display:block;height:100%;border-radius:4px;background:#dcc8ab}
+.spct{flex:none;width:30px;text-align:right;font-size:11px;color:#a89e90;font-variant-numeric:tabular-nums}
+.samt{flex:none;font-size:12px;font-weight:500;color:#6d6254;font-variant-numeric:tabular-nums;white-space:nowrap}
+.modal{position:fixed;inset:0;background:#27231e59;z-index:10;display:flex;align-items:flex-end;justify-content:center;backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
+.sheet{width:min(520px,100%);background:var(--paper);border-radius:26px 26px 0 0;padding:20px 18px calc(24px + env(safe-area-inset-bottom));max-height:92dvh;overflow:auto;box-shadow:0 -8px 30px #27231e1f}
+.sheethead{display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:17px;letter-spacing:-.02em;margin-bottom:4px}
+.close{border:0;background:#f1ede6;border-radius:50%;width:34px;height:34px;font-size:18px;color:var(--muted);display:grid;place-items:center}
+.hidden{display:none!important}
+.settingsline{padding:10px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px;min-height:55px}
+.settingsline:last-of-type{border-bottom:0}
+.settingsline .secondary{padding:6px 12px;min-height:34px;font-size:13px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;line-height:1;white-space:nowrap;flex:none}
+.settingsval{font-size:13px;font-weight:500;color:var(--ink);text-align:right;line-height:1.35;font-variant-numeric:tabular-nums}
+.settingsval.muted{color:var(--muted);font-weight:400}
+.catmgrrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+.catmgrrow:last-of-type{border-bottom:0}
+.catmgrleft{display:flex;align-items:center;gap:10px;min-width:0}
+.catmgrleft b{display:block;font-size:14px;font-weight:500}
+.catmgrleft small{display:block;font-size:11px;color:var(--muted);margin-top:2px}
+.catpreview{display:flex;justify-content:center;padding:4px 0 8px}
+.recurrow{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid var(--line);background:#fff;border-radius:14px;padding:11px 13px;margin:13px 0}
+.recurrow .rlabel{display:flex;flex-direction:column;gap:3px;min-width:0}
+.recurrow .rlabel b{font-size:13px;font-weight:500;color:var(--ink);letter-spacing:-.01em}
+.recurrow .rlabel small{font-size:11px;color:var(--muted);font-weight:400;line-height:1.35}
+.recurrow .rlabel small.on{color:#a9855a}
+.switch{position:relative;flex:none;width:46px;height:28px;border-radius:999px;border:0;padding:0;background:#e5ded2;transition:background .18s ease;box-shadow:inset 0 1px 2px #59472a14}
+.switch::after{content:'';position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fffefa;box-shadow:0 1px 3px #59472a33;transition:transform .18s ease}
+.switch.on{background:var(--accent)}
+.switch.on::after{transform:translateX(18px)}
+.recur-note{display:flex;gap:6px;align-items:flex-start;font-size:11.5px;color:var(--muted);line-height:1.5;background:#faf7f1;border-radius:12px;padding:10px 12px;margin:0 0 12px}
+.recur-note span:first-child{color:#b99d78;flex:none}
+.recuritem{display:flex;align-items:center;gap:9px;padding:10px 0;border-bottom:1px solid var(--line)}
+.recuritem:last-of-type{border-bottom:0}
+.recurleft{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
+.recurtext{min-width:0;flex:1}
+.recurtext b{display:block;font-size:14px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.recurtext small{display:block;font-size:11.5px;color:var(--muted);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.recurtext .r-amt{font-variant-numeric:tabular-nums}
+.recurdel{border:0;background:#f7edea;color:var(--red);border-radius:10px;padding:8px 10px;font-size:12px;font-weight:500;flex:none;line-height:1}
+.showall{margin-top:12px;border-radius:14px;padding:13px;color:#8b7059;font-weight:500}
+.dialog{position:fixed;inset:0;background:#27231e59;z-index:20;display:flex;align-items:center;justify-content:center;padding:26px}
+.dialogcard{background:var(--paper);border-radius:24px;padding:24px 20px 18px;width:min(340px,100%);box-shadow:0 14px 40px #27231e33}
+.dialogtitle{font-size:16.5px;font-weight:600;letter-spacing:-.02em}
+.dialogmsg{font-size:13px;color:var(--muted);margin:10px 0 20px;line-height:1.55;white-space:pre-line}
+.dialogbtns{display:flex;gap:9px}
+.dialogbtns button{flex:1;padding:13px;border-radius:14px;font-weight:600}
+.dangerbtn{border:0;background:var(--red);color:#fff;box-shadow:0 4px 12px #bb796d33}
+.toasts{position:fixed;z-index:30;left:50%;transform:translateX(-50%);bottom:calc(146px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none;width:max-content;max-width:calc(100% - 32px)}
+.toast{background:#38352feb;color:#fffefa;padding:11px 17px;border-radius:999px;font-size:13px;font-weight:500;box-shadow:0 6px 20px #27231e2e;animation:toastin .22s ease;text-align:center}
+.toast.warn{background:#8a6a55eb}
+.toast.out{opacity:0;transform:translateY(6px);transition:opacity .24s ease,transform .24s ease}
+@keyframes toastin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+</style>
+</head>
+<body>
+<main class="app">
+  <header class="top">
+    <div class="brandwrap">
+      <span class="brandbear" id="brandBear"></span>
+      <div class="brand">몽글머니<small>MONGLE MONEY · 차곡차곡</small></div>
+    </div>
+    <button class="gear" type="button" aria-label="설정" title="설정" onclick="showSettings()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4.5 7h15M4.5 12h15M4.5 17h15" stroke="#8b7059" stroke-width="1.9" stroke-linecap="round"/><circle cx="9" cy="7" r="2.3" fill="#fffefa" stroke="#8b7059" stroke-width="1.9"/><circle cx="15" cy="12" r="2.3" fill="#fffefa" stroke="#8b7059" stroke-width="1.9"/><circle cx="10.5" cy="17" r="2.3" fill="#fffefa" stroke="#8b7059" stroke-width="1.9"/></svg>
+    </button>
+  </header>
+  <div id="view"></div>
+</main>
+
+<nav class="tabs" aria-label="주요 화면">
+  <button class="tab active" type="button" data-tab="record" onclick="go('record')" aria-label="기록" title="기록">
+    <span class="tabicon" id="tabBearIcon"></span>
+  </button>
+  <button class="tab" type="button" data-tab="calendar" onclick="go('calendar')" aria-label="달력" title="달력">
+    <span class="tabicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.8" y="5.4" width="16.4" height="14.8" rx="3.6"/><path d="M3.8 10h16.4M8.2 3.4v3.6M15.8 3.4v3.6"/></svg></span>
+  </button>
+  <button class="tab" type="button" data-tab="report" onclick="go('report')" aria-label="결산" title="결산">
+    <span class="tabicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.4" y="12.4" width="3.8" height="7.2" rx="1.9"/><rect x="10.1" y="8.4" width="3.8" height="11.2" rx="1.9"/><rect x="15.8" y="4.4" width="3.8" height="15.2" rx="1.9"/></svg></span>
+  </button>
+</nav>
+
+<div id="modal" class="hidden"></div>
+<div id="dialog" class="hidden"></div>
+<div id="toasts" class="toasts" aria-live="polite"></div>
+
+<script>
+/* =========================================================
+   몽글머니 v11
+   1) 기본 카테고리 (교통·자동차 통합, 여행·여가, 총 14개)
+   ========================================================= */
+const defaultGroups = [
+  ['수입','💰',['남편급여','아내급여','금융수입','기타부수입']],
+  ['저축','🐻',['청약저축','연금','투자','적금','비상금','대출상환']],
+  ['식비','🍚',['식재료','외식','배달','간식','기타식비']],
+  ['생활','🧺',['생필품','생활서비스','생활용품','가구','가전','용돈','기타생활비']],
+  ['교통·자동차','🚌',['주유','주차/통행료','대중교통','택시','철도','수리/정비','자동차세','자동차보험','벌금','기타교통/차량']],
+  ['주거','🏠',['관리비','가스비','전기세','수도세','월세','기타주거비']],
+  ['통신','📱',['휴대폰','인터넷/TV','기타통신비']],
+  ['건강','🌿',['병원','약국','건강식품','운동','기타건강관리']],
+  ['금융지출','💳',['보험료','대출이자','기타금융지출']],
+  ['자녀','🎒',['육아용품','돌봄비','자녀용돈','자녀교육','놀이/체험','기타양육비']],
+  ['경조선물','🎁',['축의/부의','선물','가족식사','가족회비','기타경조비']],
+  ['여행·여가','🧳',['나들이','영화/공연','문화/여가','여행','항공권','숙박비','입장료','여행저축','기타여행/여가']],
+  ['업무지출','💼',['교통비','식사','용품','기타업무처리','기타업무지출']],
+  ['기타','📦',['세금','연간비']]
+];
+
+/* =========================================================
+   2) 데이터 계층 (localStorage 호환: mongle_data / mongle_groups)
+      - 이 storage 객체만 교체하면 클라우드 동기화·Capacitor 이관이 쉬움
+   ========================================================= */
+const STORAGE_KEYS = { data: 'mongle_data', groups: 'mongle_groups', recurring: 'mongle_recurring' };
+
+function normalizeTx(x){
+  if(!x || typeof x !== 'object') return null;
+  const date = (typeof x.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(x.date)) ? x.date : '';
+  if(!date) return null;
+  const amount = Math.round(Number(x.amount));
+  if(!Number.isFinite(amount) || amount <= 0) return null;
+  const type = ['수입','지출','저축'].includes(x.type) ? x.type : '지출';
+  const out = {
+    id: (x.id != null ? x.id : (Date.now() + Math.floor(Math.random() * 10000))),
+    type,
+    amount,
+    group: String(x.group || '기타'),
+    sub: String(x.sub || ''),
+    date,
+    memo: String(x.memo || '')
+  };
+  if(x.recurringId != null && x.recurringId !== '') out.recurringId = x.recurringId;
+  if(typeof x.recurringMonth === 'string' && /^\d{4}-\d{2}$/.test(x.recurringMonth)) out.recurringMonth = x.recurringMonth;
+  return out;
+}
+
+function normalizeRecurring(r){
+  if(!r || typeof r !== 'object') return null;
+  const amount = Math.round(Number(r.amount));
+  if(!Number.isFinite(amount) || amount <= 0) return null;
+  const type = ['수입','지출','저축'].includes(r.type) ? r.type : '지출';
+  const startMonth = (typeof r.startMonth === 'string' && /^\d{4}-\d{2}$/.test(r.startMonth)) ? r.startMonth : localMonthStr();
+  let day = Math.round(Number(r.dayOfMonth));
+  if(!Number.isFinite(day)) day = 1;
+  day = Math.min(31, Math.max(1, day));
+  return {
+    id: (r.id != null ? r.id : (Date.now() + Math.floor(Math.random() * 10000))),
+    type,
+    amount,
+    group: String(r.group || '기타'),
+    sub: String(r.sub || ''),
+    memo: String(r.memo || ''),
+    dayOfMonth: day,
+    startMonth,
+    active: r.active !== false,
+    createdAt: (typeof r.createdAt === 'string' && r.createdAt) ? r.createdAt : new Date().toISOString()
+  };
+}
+
+function normalizeGroups(list){
+  if(!Array.isArray(list) || !list.length) return null;
+  const out = list
+    .filter(g => Array.isArray(g) && g[0])
+    .map(g => [String(g[0]), String(g[1] || '📌'), Array.isArray(g[2]) ? g[2].map(String) : []]);
+  return out.length ? out : null;
+}
+
+const storage = {
+  loadData(){
+    try {
+      const raw = localStorage.getItem(STORAGE_KEYS.data);
+      const parsed = raw ? JSON.parse(raw) : [];
+      if(!Array.isArray(parsed)) return [];
+      return parsed.map(normalizeTx).filter(Boolean);
+    } catch(e){ return []; }
+  },
+  saveData(list){
+    try { localStorage.setItem(STORAGE_KEYS.data, JSON.stringify(list)); } catch(e){}
+  },
+  loadGroups(){
+    try {
+      const raw = localStorage.getItem(STORAGE_KEYS.groups);
+      const parsed = raw ? JSON.parse(raw) : null;
+      const normalized = normalizeGroups(parsed);
+      if(normalized) return normalized;
+    } catch(e){}
+    return defaultGroups.map(g => [g[0], g[1], g[2].slice()]);
+  },
+  saveGroups(list){
+    try { localStorage.setItem(STORAGE_KEYS.groups, JSON.stringify(list)); } catch(e){}
+  },
+  loadRecurring(){
+    try {
+      const raw = localStorage.getItem(STORAGE_KEYS.recurring);
+      const parsed = raw ? JSON.parse(raw) : [];
+      if(!Array.isArray(parsed)) return [];
+      return parsed.map(normalizeRecurring).filter(Boolean);
+    } catch(e){ return []; }
+  },
+  saveRecurring(list){
+    try { localStorage.setItem(STORAGE_KEYS.recurring, JSON.stringify(list)); } catch(e){}
+  }
+};
+
+let data = storage.loadData();
+let groups = storage.loadGroups();
+let page = 'record';
+
+/* =========================================================
+   3) 로컬 시간(KST 등 기기 시간대) 안전 날짜 도우미
+      - toISOString()은 UTC로 바뀌므로 날짜 계산에 사용하지 않음
+   ========================================================= */
+const pad2 = n => String(n).padStart(2, '0');
+
+function localDateStr(d){
+  const x = (d instanceof Date) ? d : new Date();
+  return `${x.getFullYear()}-${pad2(x.getMonth() + 1)}-${pad2(x.getDate())}`;
+}
+function localMonthStr(d){ return localDateStr(d).slice(0, 7); }
+function parseYM(ym){
+  const [y, m] = String(ym).split('-').map(Number);
+  return { y, m };
+}
+function shiftMonth(ym, delta){
+  let { y, m } = parseYM(ym);
+  m += delta;
+  y += Math.floor((m - 1) / 12);
+  m = ((m - 1) % 12 + 12) % 12 + 1;
+  return `${y}-${pad2(m)}`;
+}
+function daysInMonth(ym){
+  const { y, m } = parseYM(ym);
+  return new Date(y, m, 0).getDate();
+}
+function firstWeekday(ym){
+  const { y, m } = parseYM(ym);
+  return new Date(y, m - 1, 1).getDay();
+}
+function todayStr(){ return localDateStr(); }
+
+let month = localMonthStr();
+let picked = todayStr();
+let recurring = storage.loadRecurring();
+
+const won = n => Number(n || 0).toLocaleString('ko-KR') + '원';
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const current = () => data.filter(x => x.date.startsWith(month));
+function totals(list){ return ['수입','지출','저축'].map(t => list.filter(x => x.type === t).reduce((a, x) => a + Number(x.amount || 0), 0)); }
+function nextId(){
+  const max = data.reduce((a, x) => Math.max(a, Number(x.id) || 0), 0);
+  return Math.max(Date.now(), max + 1);
+}
+function nextRecurringId(){
+  const max = recurring.reduce((a, x) => Math.max(a, Number(x.id) || 0), 0);
+  return Math.max(Date.now(), max + 1);
+}
+
+/* =========================================================
+   매달 반복 거래 자동 채우기 (v11)
+   - ym이 startMonth 이상이고 이번 달(현지 시간) 이하일 때만
+   - 같은 템플릿이 이미 그 달에 들어가 있으면 절대 중복 생성하지 않음
+   - 말일 보정: 31일 → 2월 28/29일, 30일 → 2월 28/29일
+   ========================================================= */
+function syncRecurringForMonth(ym){
+  if(!/^\d{4}-\d{2}$/.test(String(ym || ''))) return 0;
+  const curMonth = localMonthStr();
+  if(ym > curMonth) return 0; // 아직 오지 않은 달은 미리 채우지 않음
+  const dim = daysInMonth(ym);
+  let added = 0;
+  recurring.forEach(tpl => {
+    if(!tpl || !tpl.active) return;
+    if(ym < tpl.startMonth) return;
+    const exists = data.some(x => x.recurringId != null && String(x.recurringId) === String(tpl.id) && x.recurringMonth === ym);
+    if(exists) return;
+    const day = Math.min(tpl.dayOfMonth, dim);
+    data.push({
+      id: nextId(),
+      type: tpl.type,
+      amount: tpl.amount,
+      group: tpl.group,
+      sub: tpl.sub || '',
+      date: `${ym}-${pad2(day)}`,
+      memo: tpl.memo || '',
+      recurringId: tpl.id,
+      recurringMonth: ym
+    });
+    added++;
+  });
+  if(added) storage.saveData(data);
+  return added;
+}
+
+/* =========================================================
+   4) 몽글 베어 아이콘 시스템 (v10 — 말랑 모찌 곰 라인아트 SVG)
+      bearIcon(groupName, emoji, size)
+   ========================================================= */
+const C_OUT = '#94745c';   // 코코아 외곽선
+const C_FUR = '#f8dcc2';   // 따뜻한 살구 크림 곰
+const C_PAW = '#fbead9';   // 밝은 크림 손
+const C_CREAM = '#fdf5ea'; // 크림 소품
+const C_BLUSH = '#f2b3a8'; // 로지 볼터치 · 포인트 핑크
+const C_EYE = '#5c4334';   // 도톰한 다크 코코아 눈
+const C_NOSE = '#7a5a45';
+const C_GOLD = '#f6d488';
+const C_GOLD_D = '#e2b964';
+const C_MIST = '#d3e3f2';
+const C_OAT = '#f2e2cf';
+const C_TERRA = '#dc9c86';
+const C_PINK = '#f9d3cc';
+const C_ROOF = '#e8cfb0';
+const C_GREY = '#eceae5';
+const FONT_KR = "-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif";
+const FONT_EMOJI = "-apple-system,'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif";
+
+/* 말랑 모찌 곰 머리 실루엣 — 귀와 얼굴이 끊김 없이 이어진 하나의 곡선
+   (로컬 좌표: 가로 약 -20~20, 세로 -17.6~16) */
+const HEAD_D = "M0 -14.2 C 1.4 -14.2 2.6 -14.0 3.5 -14.3 C 5.0 -14.9 6.4 -17.0 8.7 -17.6 C 12.4 -18.5 16.6 -16.7 17.6 -13.4 C 18.0 -11.9 17.6 -10.3 17.2 -8.7 C 17.0 -7.7 17.2 -6.4 17.9 -4.7 C 19.0 -2.1 19.9 0.3 19.9 2.4 C 19.9 10.4 11.6 16.0 0 16.0 C -11.6 16.0 -19.9 10.4 -19.9 2.4 C -19.9 0.3 -19.0 -2.1 -17.9 -4.7 C -17.2 -6.4 -17.0 -7.7 -17.2 -8.7 C -17.6 -10.3 -18.0 -11.9 -17.6 -13.4 C -16.6 -16.7 -12.4 -18.5 -8.7 -17.6 C -6.4 -17.0 -5.0 -14.9 -3.5 -14.3 C -2.6 -14.0 -1.4 -14.2 0 -14.2 Z";
+const SW = 2;      // 기본 외곽선 두께 (64 viewBox 기준, 모든 아이콘 공통)
+const SW_D = 1.45; // 속 디테일 선 두께
+
+function bearHead(cx, cy, s, opts){
+  opts = opts || {};
+  const sw = (opts.sw != null ? opts.sw : SW) / s;
+  const fsw = (opts.fsw != null ? opts.fsw : SW_D) / s;
+  const fill = opts.fill || C_FUR;
+  const face = opts.face === false ? '' : `
+    <ellipse cx="-12.1" cy="4.9" rx="3.4" ry="2.1" fill="${C_BLUSH}" opacity=".88"/>
+    <ellipse cx="12.1" cy="4.9" rx="3.4" ry="2.1" fill="${C_BLUSH}" opacity=".88"/>
+    <circle cx="-6.6" cy="0.6" r="1.62" fill="${C_EYE}"/>
+    <circle cx="6.6" cy="0.6" r="1.62" fill="${C_EYE}"/>
+    <ellipse cx="0" cy="2.3" rx="1.95" ry="1.5" fill="${C_NOSE}"/>
+    <path d="M0 3.8v.9M0 4.7q-1.9 1.7-3.1 .1M0 4.7q1.9 1.7 3.1 .1" fill="none" stroke="${C_NOSE}" stroke-width="${fsw}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  return `<g transform="translate(${cx} ${cy}) scale(${s})">
+    <path d="${HEAD_D}" fill="${fill}" stroke="${C_OUT}" stroke-width="${sw}" stroke-linejoin="round" stroke-linecap="round"/>
+    ${face}
+  </g>`;
+}
+
+function heartShape(cx, cy, sc, fill, stroke){
+  const st = stroke ? ` stroke="${stroke}" stroke-width="${1.8/sc}" stroke-linejoin="round"` : '';
+  return `<path transform="translate(${cx} ${cy}) scale(${sc})" d="M0 5.6C-1.8 3.9-8 .2-8-3.9-8-6.6-6-8-4-8-2.4-8-1-7 0-5.6 1-7 2.4-8 4-8 6-8 8-6.6 8-3.9 8 .2 1.8 3.9 0 5.6Z" fill="${fill}"${st}/>`;
+}
+
+const S = `fill="none" stroke="${C_OUT}" stroke-width="${SW}" stroke-linecap="round" stroke-linejoin="round"`;
+
+const CAT_ICONS = {
+  '수입': { tint:'#fbf3df', tone:'#d9b97a', art: () => `
+    <ellipse cx="32" cy="41" rx="14.5" ry="12.5" fill="${C_FUR}" stroke="${C_OUT}" stroke-width="${SW}"/>
+    ${bearHead(32, 21.5, 0.74)}
+    <ellipse cx="24.3" cy="52.4" rx="4.9" ry="3.5" fill="${C_FUR}" stroke="${C_OUT}" stroke-width="${SW}"/>
+    <ellipse cx="39.7" cy="52.4" rx="4.9" ry="3.5" fill="${C_FUR}" stroke="${C_OUT}" stroke-width="${SW}"/>
+    <circle cx="32" cy="42.2" r="9.8" fill="${C_GOLD}" stroke="${C_OUT}" stroke-width="${SW}"/>
+    <text x="32" y="46.0" text-anchor="middle" font-family="${FONT_KR}" font-size="11" font-weight="800" fill="${C_OUT}">₩</text>
+    <circle cx="21.3" cy="43.4" r="3.5" fill="${C_PAW}" stroke="${C_OUT}" stroke-width="${SW}"/>
+    <circle cx="42.7" cy="43.4" r="3.5" fill="${C_PAW}" stroke="${C_OUT}" stroke-width="${SW}"/>` },
+
+  '저축': { tint:'#fbe9e7', tone:'#d8a8a2', art: () => `
+    <circle cx="50" cy="36.5" r="3.1" fill="${C_PINK}" stroke="${C_OUT}" stroke-width="${SW}"/>
+    <ellipse cx="22.4" cy="25.2" rx="5.3" ry="4.2" transform="rotate(-32 22.4 25.2)" fill="${C_PINK}" stroke="${C_OUT}" stroke-width="${SW}"/>
+    <ellipse cx="20.2" cy="50.6" rx="4.6" ry="3" fill="${C_PINK}" stroke="${C_OUT}" stroke-width="${SW}"/>
+    <ellipse cx="31.8" cy="51.5" rx="4.6" ry="3" fill="${C_PINK}" stroke="${C_OUT}" stroke-width="${SW}"/>
+    <ellipse cx="43.4" cy="50.6" rx="4.6" ry="3" fill="${C_PINK}" stroke="${C_OUT}" stroke-width="${SW}"/>
+    <ellipse cx="31.6" cy="38" rx="17.4" ry="13.4" fill="${C_PINK}" stroke="${C_OUT}" stroke-width="${SW}"/>
+    <path d="M33.6 25.4h5.8" fill="none" stroke="${C_OUT}" stroke-width="${SW}" stroke-linecap="round"/>
+    <ellipse cx="19.2" cy="41.4" rx="2.3" ry="1.5" fill="${C_BLUSH}" opacity=".85"/>
+    <ellipse cx="42.6" cy="41.4" rx="2.3" ry="1.5" fill="${C_BLUSH}" opacity=".85"/>
+    <circle cx="24.6" cy="36.4" r="1.4" fill="${C_EYE}"/>
+    <circle cx="37.2" cy="36.4" r="1.4" fill="${C_EYE}"/>
+    <ellipse cx="31" cy="40.4" rx="5" ry="3.8" fill="#fdeae5" stroke="${C_OUT}" stroke-width="${SW}"/>
+    <circle cx="29.3" cy="40.4" r=".8" fill="${C_OUT}"/><circle cx="32.7" cy="40.4" r=".8" fill="${C_OUT}"/>
+    <circle cx="37" cy="16.6" r="5.5" fill="${C_GOLD}" stroke="${C_OUT}" stroke-width="${SW}"/>
+    <circle cx="37" cy="16.6" r="3.4" fill="none" stroke="${C_GOLD_D}" stroke-width="1.2"/>` },
+
+  '식비': { tint:'#f8efe3', tone:'#d8b28e', art: () => `
+    <ellipse cx="32" cy="43" rx="11.8" ry="10.2" fill="${C_FUR}" stroke="${C_OUT}" stroke-width="${SW}"/>
+    ${bearHead(32, 26.4, 0.76)}
+    <path d="M8.6 12.8v6.1M11.9 12.4v6.5M15.2 12.8v6.1" fill="none" stroke="${C_OUT}" stroke-width="${SW}" stroke-linecap="round"/>
+    <path d="M8.6 18.9q3.3 4.3 6.6 0" fill="none" stroke="${C_OUT}" stroke-width="${SW}" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M11.9 21.4V51" fill="none" stroke="${C_OUT}" stroke-width="${SW}" stroke-linecap="round"/>
+    <ellipse cx="52.2" cy="17.4" rx="4.6" ry="6" fill="${C_CREAM}" stroke="${C_OUT}" stroke-width="${SW}"/>
+    <path d="M52.2 23.4V51" fill="none" stroke="${C_OUT}" stroke-width="${SW}" stroke-linecap="round"/>
+    <ellipse cx="24.7" cy="52.4" rx="4.7" ry="3.4" fill="${C_FUR}" stroke="${C_OUT}" stroke-width="${SW}"/>
+    <ellipse cx="39.3" cy="52.4" rx="4.7" ry="3.4" fill="${C_FUR}" stroke="${C_OUT}" stroke-width="${SW}"/>
+    <circle cx="13.7" cy="43.6" r="3.8" fill="${C_PAW}" stroke="${C_OUT}" stroke-width="${SW}"/>
+    <circle cx="50.3" cy="43.6" r="3.8" fill="${C_PAW}" stroke="${C_OUT}" stroke-width="${SW}"/>` },
+
+  '생활': { tint:'#f6ece0', tone:'#d3b596', art: () => `
+    <rect x="12" y="30.5" width="40" height="22.5" rx="4.5" fill="${C_CREAM}" stroke="${C_OUT}" stroke-width="${SW}"/>
+    ${bearHead(32, 39.6, 0.56)}
+    <ellipse cx="25" cy="50.8" rx="4.4" ry="2.9" fill="${C_FUR}" stroke="${C_OUT}" stroke-width="${SW}"/>
+    <ellipse cx="39" cy="50.8" rx="4.4" ry="2.9" fill="${C_FUR}" stroke="${C_OUT}" stroke-width="${SW}"/>
+    <path d="M32 10.6 58 30.6 6 30.6Z" fill="${C_OAT}" stroke="${C_OUT}" stroke-width="${SW}" stroke-linejoin="round"/>` },
+
+  '교통·자동차': { tint:'#e8f0f7', tone:'#a3bed6', art: () => `
+    <rect x="15.5" y="16.5" width="33" height="22" rx="9" fill="${C_MIST}" stroke="${C_OUT}" stroke-width="${SW}"/>
+    ${bearHead(32, 26, 0.52)}
+    <rect x="7.5" y="30" width="49" height="18.5" rx="9" fill="${C_MIST}" stroke="${C_OUT}" stroke-width="${SW}"/>
+    <circle cx="26.2" cy="31.4" r="2.6" fill="${C_PAW}" stroke="${C_OUT}" stroke-width="1.8"/>
+    <circle cx="37.8" cy="31.4" r="2.6" fill="${C_PAW}" stroke="${C_OUT}" stroke-width="1.8"/>
+    <circle cx="20" cy="48.2" r="5.6" fill="${C_CREAM}" stroke="${C_OUT}" stroke-width="${SW}"/>
+    <circle cx="44" cy="48.2" r="5.6" fill="${C_CREAM}" stroke="${C_OUT}" stroke-width="${SW}"/>
+    <circle cx="20" cy="48.2" r="2.1" fill="${C_OUT}"/>
+    <circle cx="44" cy="48.2" r="2.1" fill="${C_OUT}"/>
+    <circle cx="51.8" cy="38" r="2.1" fill="${C_GOLD}" stroke="${C_OUT}" stroke-width="1.3"/>` },
+
+  '주거': { tint:'#f7ece1', tone:'#d5b191', art: () => `
+    <rect x="12.5" y="30.5" width="39" height="22.5" rx="4.5" fill="${C_CREAM}" stroke="${C_OUT}" stroke-width="${SW}"/>
+    <path d="M24.5 46.2v-4.8a7.5 7.5 0 0 1 15 0v4.8Z" fill="#f8dda8" stroke="${C_OUT}" stroke-width="${SW}" stroke-linejoin="round"/>
+    <path d="M32 34v12.2M24.5 40.6h15" fill="none" stroke="${C_OUT}" stroke-width="1.4" stroke-linecap="round" opacity=".75"/>
+    <path d="M32 10.6 58 30.6 6 30.6Z" fill="${C_ROOF}" stroke="${C_OUT}" stroke-width="${SW}" stroke-linejoin="round"/>` },
+
+  '통신': { tint:'#f1edf7', tone:'#bfb2d4', art: () => `
+    <circle cx="20.2" cy="12.8" r="4.8" fill="${C_FUR}" stroke="${C_OUT}" stroke-width="${SW}"/>
+    <circle cx="43.8" cy="12.8" r="4.8" fill="${C_FUR}" stroke="${C_OUT}" stroke-width="${SW}"/>
+    <rect x="18" y="9.5" width="28" height="46" rx="8.5" fill="${C_CREAM}" stroke="${C_OUT}" stroke-width="${SW}"/>
+    <rect x="22" y="14.5" width="20" height="32" rx="4.5" fill="#f6ecdf"/>
+    <path d="M28.8 12h6.4" fill="none" stroke="${C_OUT}" stroke-width="1.5" stroke-linecap="round"/>
+    ${heartShape(32, 29.4, 1.02, C_BLUSH)}
+    <circle cx="32" cy="50.8" r="1.7" fill="${C_OUT}"/>` },
+
+  '건강': { tint:'#f9ebe4', tone:'#dca894', art: () => `
+    <path d="M24.5 22v-4.2q0-3.9 3.9-3.9h7.2q3.9 0 3.9 3.9V22" fill="none" stroke="${C_OUT}" stroke-width="${SW}" stroke-linecap="round"/>
+    <rect x="8.5" y="21.5" width="47" height="31" rx="8.5" fill="${C_CREAM}" stroke="${C_OUT}" stroke-width="${SW}"/>
+    <rect x="28.4" y="28.6" width="7.2" height="17" rx="2.2" fill="${C_TERRA}"/>
+    <rect x="23.5" y="33.5" width="17" height="7.2" rx="2.2" fill="${C_TERRA}"/>` },
+
+  '금융지출': { tint:'#f4eee4', tone:'#cbb294', art: () => `
+    <rect x="17.5" y="26" width="5.6" height="16" rx="1.8" fill="${C_CREAM}" stroke="${C_OUT}" stroke-width="${SW}"/>
+    <rect x="40.9" y="26" width="5.6" height="16" rx="1.8" fill="${C_CREAM}" stroke="${C_OUT}" stroke-width="${SW}"/>
+    <path d="M27.6 41.6v-4.4a4.4 4.4 0 0 1 8.8 0v4.4Z" fill="#f8dda8" stroke="${C_OUT}" stroke-width="${SW}" stroke-linejoin="round"/>
+    <rect x="10.5" y="41" width="43" height="7" rx="3" fill="${C_CREAM}" stroke="${C_OUT}" stroke-width="${SW}"/>
+    <path d="M7.5 26.5 32 11.5 56.5 26.5Z" fill="#f5e5d1" stroke="${C_OUT}" stroke-width="${SW}" stroke-linejoin="round"/>
+    <text x="32" y="23.4" text-anchor="middle" font-family="${FONT_KR}" font-size="9.5" font-weight="800" fill="${C_OUT}">₩</text>` },
+
+  '자녀': { tint:'#fbeaec', tone:'#dfb0b4', art: () => `
+    ${heartShape(32, 15.6, 1.12, '#f4b0a7')}
+    ${bearHead(32, 39.4, 0.88)}` },
+
+  '경조선물': { tint:'#fbe9ea', tone:'#dba7ac', art: () => `
+    <rect x="13.5" y="29.5" width="37" height="24" rx="5" fill="#fbe7e4" stroke="${C_OUT}" stroke-width="${SW}"/>
+    <rect x="9.5" y="22.5" width="45" height="8.5" rx="4" fill="#f7d5d0" stroke="${C_OUT}" stroke-width="${SW}"/>
+    <rect x="28.6" y="22.7" width="6.8" height="30.8" rx="1.2" fill="${C_BLUSH}" stroke="${C_OUT}" stroke-width="${SW}"/>
+    <path d="M30.8 22.2C26.6 22.4 22.8 20.6 23.1 17.5 23.4 15 26.6 14.4 28.8 16.2 30.4 17.5 31 19.6 31.4 22.2Z" fill="${C_BLUSH}" stroke="${C_OUT}" stroke-width="${SW}" stroke-linejoin="round"/>
+    <path d="M33.2 22.2C37.4 22.4 41.2 20.6 40.9 17.5 40.6 15 37.4 14.4 35.2 16.2 33.6 17.5 33 19.6 32.6 22.2Z" fill="${C_BLUSH}" stroke="${C_OUT}" stroke-width="${SW}" stroke-linejoin="round"/>
+    <circle cx="32" cy="21.7" r="2.4" fill="${C_BLUSH}" stroke="${C_OUT}" stroke-width="${SW}"/>
+    ${bearHead(32, 41.6, 0.3, {sw:1.7})}` },
+
+  '여행·여가': { tint:'#e9f2f1', tone:'#a6c5c1', art: () => `
+    <path d="M24.5 20.4v-4q0-4 4-4h7q4 0 4 4v4" fill="none" stroke="${C_OUT}" stroke-width="${SW}" stroke-linecap="round"/>
+    <rect x="11.5" y="19.5" width="41" height="33.5" rx="10" fill="${C_CREAM}" stroke="${C_OUT}" stroke-width="${SW}"/>
+    <path d="M21.5 21.5v29.5M42.5 21.5v29.5" fill="none" stroke="${C_OUT}" stroke-width="1.4" stroke-linecap="round" opacity=".5"/>
+    ${bearHead(32, 36.4, 0.44, {sw:1.8})}
+    <circle cx="46.2" cy="27" r="2" fill="${C_BLUSH}"/>` },
+
+  '업무지출': { tint:'#eef0f2', tone:'#b8bcc2', art: () => `
+    ${bearHead(32, 19.2, 0.5)}
+    <rect x="12" y="24.2" width="40" height="24.5" rx="4" fill="${C_GREY}" stroke="${C_OUT}" stroke-width="${SW}"/>
+    <rect x="15.5" y="27.6" width="33" height="17.6" rx="2.5" fill="#e1dfdb"/>
+    <rect x="6.5" y="48.6" width="51" height="6.2" rx="3.1" fill="#e9e4dc" stroke="${C_OUT}" stroke-width="${SW}"/>` },
+
+  '기타': { tint:'#f3ebdf', tone:'#c3b39f', art: () => `
+    <ellipse cx="32" cy="39.6" rx="8.4" ry="6.3" fill="#c6a686"/>
+    <ellipse cx="21.3" cy="30.4" rx="3.4" ry="4.6" transform="rotate(-24 21.3 30.4)" fill="#c6a686"/>
+    <ellipse cx="28.5" cy="25.6" rx="3.4" ry="4.8" transform="rotate(-8 28.5 25.6)" fill="#c6a686"/>
+    <ellipse cx="35.5" cy="25.6" rx="3.4" ry="4.8" transform="rotate(8 35.5 25.6)" fill="#c6a686"/>
+    <ellipse cx="42.7" cy="30.4" rx="3.4" ry="4.6" transform="rotate(24 42.7 30.4)" fill="#c6a686"/>` }
+};
+
+const CUSTOM_TINTS = ['#f6efe4','#f8efe3','#eef2ea','#f3edf6','#eaf1f6','#f9eeea'];
+
+function hashStr(s){ let h = 0; s = String(s || ''); for(let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0; return h; }
+
+function customIcon(groupName, emoji){
+  const tint = CUSTOM_TINTS[hashStr(groupName) % CUSTOM_TINTS.length];
+  return `<path d="${HEAD_D}" transform="translate(32 33.2) scale(1.42)" fill="${tint}" stroke="${C_OUT}" stroke-width="${SW/1.42}" stroke-linejoin="round" stroke-linecap="round"/>
+    <text x="32" y="34.2" text-anchor="middle" dominant-baseline="central" font-family="${FONT_EMOJI}" font-size="20">${esc(emoji || '📌')}</text>`;
+}
+
+/* 예전 버전(v9 이하)에서 저장된 카테고리 이름도 새 아이콘으로 안전하게 매핑 */
+const CAT_ICON_ALIASES = { '교통':'교통·자동차', '자동차':'교통·자동차', '여행':'여행·여가' };
+function iconCfg(groupName){
+  return CAT_ICONS[groupName] || CAT_ICONS[CAT_ICON_ALIASES[groupName]] || null;
+}
+
+function bearIcon(groupName, emoji, size){
+  const sz = size || 34;
+  const cfg = iconCfg(groupName);
+  let inner;
+  if(!groupName){
+    inner = `<circle cx="32" cy="32" r="30" fill="#f4e7d6"/>${bearHead(32, 34.5, 0.98)}`;
+  } else if(cfg){
+    inner = `<circle cx="32" cy="32" r="30" fill="${cfg.tint}"/>${cfg.art()}`;
+  } else {
+    inner = customIcon(groupName, emoji);
+  }
+  return `<svg class="bear" width="${sz}" height="${sz}" viewBox="0 0 64 64" aria-hidden="true" focusable="false">${inner}</svg>`;
+}
+
+function iconTone(groupName){
+  const cfg = iconCfg(groupName);
+  if(cfg) return cfg.tone;
+  return ['#c9b299','#b9c4b0','#b9c2cf','#c9b6c6','#c9b79d'][hashStr(groupName) % 5];
+}
+
+/* 하단 탭바용 말랑 곰 실루엣 아이콘 */
+const TAB_BEAR_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path transform="translate(12 12.75) scale(0.455)" d="${HEAD_D}" stroke-width="4.06"/></svg>`;
+
+/* 빈 화면에서 구분선 위로 얼굴을 내미는 몽글 베어 */
+function peekingBear(){
+  return `<svg width="156" height="108" viewBox="0 0 160 112" aria-hidden="true" focusable="false">
+    <path d="M10 88h140" fill="none" stroke="#e6d9c8" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M121 32l7.5-8.5M133 42l9.5-5" fill="none" stroke="#d8bfa3" stroke-width="3.6" stroke-linecap="round"/>
+    ${bearHead(80, 61, 1.5, {sw:3, fsw:2.1})}
+    <ellipse cx="53" cy="86.5" rx="12.5" ry="9.5" fill="${C_FUR}" stroke="${C_OUT}" stroke-width="3"/>
+    <ellipse cx="107" cy="86.5" rx="12.5" ry="9.5" fill="${C_FUR}" stroke="${C_OUT}" stroke-width="3"/>
+  </svg>`;
+}
+
+/* =========================================================
+   5) 토스트 & 확인 모달 (alert / confirm 대체)
+   ========================================================= */
+function toast(msg, kind){
+  const wrap = document.getElementById('toasts');
+  const el = document.createElement('div');
+  el.className = 'toast' + (kind ? ' ' + kind : '');
+  el.textContent = msg;
+  wrap.appendChild(el);
+  setTimeout(() => {
+    el.classList.add('out');
+    setTimeout(() => el.remove(), 260);
+  }, 2200);
+}
+
+function showConfirm({ title = '확인', message = '', okText = '확인', cancelText = '취소', danger = false, onOk = null }){
+  const root = document.getElementById('dialog');
+  root.className = 'dialog';
+  root.innerHTML = `<div class="dialogcard" role="dialog" aria-modal="true">
+    <div class="dialogtitle">${esc(title)}</div>
+    ${message ? `<p class="dialogmsg">${esc(message)}</p>` : '<div style="height:14px"></div>'}
+    <div class="dialogbtns">
+      <button type="button" class="secondary" id="dlgCancel">${esc(cancelText)}</button>
+      <button type="button" class="${danger ? 'dangerbtn' : 'primary'}" id="dlgOk" style="width:auto">${esc(okText)}</button>
+    </div>
+  </div>`;
+  const close = (ok) => {
+    root.className = 'hidden';
+    root.innerHTML = '';
+    if(ok && typeof onOk === 'function') onOk();
+  };
+  root.querySelector('#dlgCancel').onclick = () => close(false);
+  root.querySelector('#dlgOk').onclick = () => close(true);
+  root.onclick = (e) => { if(e.target === root) close(false); };
+}
+
+/* =========================================================
+   6) 화면 렌더링
+   ========================================================= */
+const PLUS_SVG = `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5.2v13.6M5.2 12h13.6" stroke="#fff" stroke-width="2.7" stroke-linecap="round"/></svg>`;
+
+const RECENT_LIMIT = 12;
+let showAllTx = false;
+function toggleShowAll(){ showAllTx = !showAllTx; render(); }
+
+function go(p){
+  page = p;
+  document.querySelectorAll('.tab').forEach(x => x.classList.toggle('active', x.dataset.tab === p));
+  render();
+}
+function changeMonth(delta){
+  month = shiftMonth(month, delta);
+  picked = month + '-01';
+  showAllTx = false;
+  const added = syncRecurringForMonth(month);
+  render();
+  if(added) toast(`매달 반복 거래 ${added}건을 채웠어요.`);
+}
+function applyMonth(value){
+  if(!value || !/^\d{4}-\d{2}$/.test(value)) return;
+  month = value;
+  picked = month + '-01';
+  showAllTx = false;
+  const added = syncRecurringForMonth(month);
+  render();
+  if(added) toast(`매달 반복 거래 ${added}건을 채웠어요.`);
+}
+
+function monthHeader(){
+  const [y, m] = month.split('-');
+  return `<div class="monthline">
+    <button type="button" aria-label="이전 달" onclick="changeMonth(-1)">‹</button>
+    <label class="month" style="position:relative;cursor:pointer" title="년월 선택">${y}년 ${Number(m)}월
+      <input aria-label="년월 선택" type="month" value="${month}" onchange="applyMonth(this.value)" style="position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer">
+    </label>
+    <button type="button" aria-label="다음 달" onclick="changeMonth(1)">›</button>
+  </div>`;
+}
+
+function summaryHTML(list, hero){
+  const [inc, out, sav] = totals(list);
+  const left = inc - out - sav;
+  if(hero){
+    return `<section class="panel summary">
+      <div class="sumlabel">이번 달 지출</div>
+      <div class="heroval expense">${won(out)}</div>
+      <div class="subrow">
+        <span class="subitem"><em>수입</em><b class="income">${won(inc)}</b></span>
+        <span class="subdiv"></span>
+        <span class="subitem"><em>저축</em><b class="saving">${won(sav)}</b></span>
+        <span class="subdiv"></span>
+        <span class="subitem"><em>남은 금액</em><b class="${left < 0 ? 'negative' : ''}">${won(left)}</b></span>
+      </div>
+    </section>`;
+  }
+  return `<section class="panel summary">
+    <div class="summary3">
+      <div class="sumcell"><div class="sumlabel">수입</div><div class="sumval income">${won(inc)}</div></div>
+      <div class="sumcell"><div class="sumlabel">지출</div><div class="sumval expense">${won(out)}</div></div>
+      <div class="sumcell"><div class="sumlabel">저축</div><div class="sumval saving">${won(sav)}</div></div>
+    </div>
+    <div class="balance">
+      <div class="balancelabel"><span class="muted">남은 금액</span><small class="formula">수입 − 지출 − 저축</small></div>
+      <strong class="${left < 0 ? 'negative' : ''}">${won(left)}</strong>
+    </div>
+  </section>`;
+}
+
+function txhtml(x){
+  const g = groups.find(g => g[0] === x.group);
+  const emoji = g ? g[1] : '🧾';
+  const sign = x.type === '지출' ? '−' : x.type === '수입' ? '+' : '';
+  const cls = x.type === '수입' ? 'income' : x.type === '지출' ? 'expense' : 'saving';
+  const badge = x.recurringId != null ? '<span class="recurbadge">↻ 반복</span>' : '';
+  return `<button type="button" class="tx" data-id="${esc(x.id)}" onclick="openEdit(this.dataset.id)">
+    <span class="txicon">${bearIcon(x.group, emoji, 40)}</span>
+    <span class="txmain"><strong>${esc(x.sub || x.group)}</strong><small>${esc(x.group)} · ${esc(x.date)}${badge}${x.memo ? ' · ' + esc(x.memo) : ''}</small></span>
+    <span class="txamt ${cls}">${sign}${won(x.amount)}</span>
+  </button>`;
+}
+
+function emptyState(title, sub){
+  return `<div class="empty">${peekingBear()}<div class="emptytitle">${esc(title)}</div>${sub ? `<div class="emptysub">${esc(sub)}</div>` : ''}</div>`;
+}
+
+function fabFixed(){ return `<button class="fab" type="button" aria-label="기록하기" title="기록하기" onclick="showAdd()">${PLUS_SVG}</button>`; }
+
+function renderRecord(v, list){
+  const sorted = list.slice().sort((a, b) => b.date.localeCompare(a.date) || (Number(b.id) || 0) - (Number(a.id) || 0));
+  const total = sorted.length;
+  const expanded = showAllTx && total > RECENT_LIMIT;
+  const shown = expanded ? sorted : sorted.slice(0, RECENT_LIMIT);
+  let moreBtn = '';
+  if(total > RECENT_LIMIT){
+    moreBtn = expanded
+      ? `<button type="button" class="secondary wide showall" onclick="toggleShowAll()">접기 (최근 ${RECENT_LIMIT}건만 보기)</button>`
+      : `<button type="button" class="secondary wide showall" onclick="toggleShowAll()">전체 보기 (${total}건)</button>`;
+  }
+  v.innerHTML = monthHeader() + summaryHTML(list, true) + `<section class="panel">
+    <div class="row"><div class="sectiontitle">최근 거래</div><span class="muted">${total}건</span></div>
+    ${total ? shown.map(txhtml).join('') + moreBtn : emptyState('아직 등록된 거래가 없어요!', '첫 거래를 추가해보세요.')}
+  </section>` + fabFixed();
+}
+
+function renderCalendar(v, list){
+  const first = firstWeekday(month);
+  const days = daysInMonth(month);
+  const today = todayStr();
+  let cells = '';
+  for(let i = 0; i < first; i++) cells += '<span></span>';
+  for(let n = 1; n <= days; n++){
+    const date = `${month}-${pad2(n)}`;
+    const has = list.some(x => x.date === date);
+    const cls = ['day', date === picked ? 'chosen' : '', date === today ? 'today' : ''].filter(Boolean).join(' ');
+    cells += `<button type="button" class="${cls}" onclick="picked='${date}';render()">${n}${has ? '<i></i>' : ''}</button>`;
+  }
+  const heads = ['일','월','화','수','목','금','토'].map((d, i) => `<span class="${i === 0 ? 'sun' : i === 6 ? 'sat' : ''}">${d}</span>`).join('');
+  const daylist = list.filter(x => x.date === picked).sort((a, b) => (Number(b.id) || 0) - (Number(a.id) || 0));
+  v.innerHTML = monthHeader() + `<section class="panel calpanel">
+      <div class="calhead">${heads}</div>
+      <div class="calgrid">${cells}</div>
+    </section>
+    <div class="fabrow"><button class="fab inline" type="button" aria-label="기록하기" title="기록하기" onclick="showAdd('${picked}')">${PLUS_SVG}</button></div>
+    <section class="panel">
+      <div class="sectiontitle daytitle">${picked.replaceAll('-', '.')}</div>
+      ${daylist.length ? daylist.map(txhtml).join('') : emptyState('아직 등록된 거래가 없어요!')}
+    </section>`;
+}
+
+let collapsedCats = new Set();
+
+function toggleCat(name){
+  if(collapsedCats.has(name)) collapsedCats.delete(name); else collapsedCats.add(name);
+  render();
+}
+
+function renderReport(v, list){
+  const [inc, out] = totals(list);
+  const by = {};
+  const subs = {};
+  list.filter(x => x.type === '지출').forEach(x => {
+    const a = Number(x.amount || 0);
+    by[x.group] = (by[x.group] || 0) + a;
+    const sn = String(x.sub || '').trim() || '기타/미분류';
+    if(!subs[x.group]) subs[x.group] = {};
+    subs[x.group][sn] = (subs[x.group][sn] || 0) + a;
+  });
+  const sorted = Object.entries(by).sort((a, b) => b[1] - a[1]);
+  const rows = sorted.map(([g, a]) => {
+    const cfg = groups.find(x => x[0] === g);
+    const pct = out ? Math.round(a / out * 100) : 0;
+    const subList = Object.entries(subs[g] || {}).sort((p, q) => q[1] - p[1]);
+    const collapsed = collapsedCats.has(g);
+    const subHTML = subList.map(([sn, sa]) => {
+      const sp = a ? Math.round(sa / a * 100) : 0;
+      return `<div class="subline">
+          <span class="sn">${esc(sn)}</span>
+          <span class="strack"><i style="width:${sp}%"></i></span>
+          <span class="spct">${sp}%</span>
+          <span class="samt">${won(sa)}</span>
+        </div>`;
+    }).join('');
+    return `<div class="catblock">
+      <button type="button" class="cathead${collapsed ? ' collapsed' : ''}" data-g="${esc(g)}" aria-expanded="${collapsed ? 'false' : 'true'}" onclick="toggleCat(this.dataset.g)">
+        <span class="catrowicon">${bearIcon(g, cfg ? cfg[1] : '🧾', 34)}</span>
+        <span class="catrowname">${esc(g)}</span>
+        <span class="catrowpct">${pct}%</span>
+        <b class="catrowamt">${won(a)}</b>
+        <svg class="chev" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6.2 8 10l4-3.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="bar"><span style="width:${pct}%;background:${iconTone(g)}"></span></div>
+      ${(!collapsed && subList.length) ? `<div class="sublist">${subHTML}</div>` : ''}
+    </div>`;
+  }).join('');
+  v.innerHTML = monthHeader() + summaryHTML(list) + `<section class="panel">
+    <div class="sectiontitle">지출 카테고리</div>
+    ${rows || emptyState('아직 등록된 거래가 없어요!')}
+  </section>`;
+}
+
+function render(){
+  const list = current();
+  const v = document.getElementById('view');
+  if(page === 'record') renderRecord(v, list);
+  else if(page === 'calendar') renderCalendar(v, list);
+  else renderReport(v, list);
+}
+
+/* =========================================================
+   7) 거래 추가 / 수정 / 삭제 시트
+   ========================================================= */
+const formState = { editingId: null, date: '', type: '지출', group: '식비', sub: '', amount: '', memo: '', recurring: false };
+
+/* 금액 입력 도우미 (v11) — 실시간 콤마 포맷 */
+function parseAmount(str){
+  const digits = String(str == null ? '' : str).replace(/[^\d]/g, '');
+  if(!digits) return NaN;
+  return Number(digits);
+}
+function formatCommaStr(digits){
+  return String(digits == null ? '' : digits).replace(/[^\d]/g, '').replace(/^0+(?=\d)/, '').replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+}
+function commaAmount(n){
+  const num = Math.round(Number(n));
+  if(!Number.isFinite(num) || num <= 0) return '';
+  return formatCommaStr(String(num));
+}
+function formatCommaInput(el){
+  const raw = el.value;
+  const caret = (el.selectionStart == null) ? raw.length : el.selectionStart;
+  const digitsBefore = raw.slice(0, caret).replace(/[^\d]/g, '').length;
+  const formatted = formatCommaStr(raw);
+  if(raw !== formatted){
+    el.value = formatted;
+    let pos = 0, seen = 0;
+    while(pos < formatted.length && seen < digitsBefore){
+      if(/\d/.test(formatted[pos])) seen++;
+      pos++;
+    }
+    try { el.setSelectionRange(pos, pos); } catch(e){}
+  }
+  formState.amount = formatted;
+}
+function recurDayFromDate(){
+  const d = String(formState.date || '');
+  const n = Number(d.slice(8, 10));
+  return (Number.isFinite(n) && n >= 1 && n <= 31) ? n : 1;
+}
+function recurHintText(){
+  return `매달 ${recurDayFromDate()}일 자동 입력`;
+}
+function refreshRecurringHint(){
+  const d = document.getElementById('date');
+  if(d) formState.date = d.value;
+  const h = document.getElementById('recurHint');
+  if(h){
+    h.textContent = formState.recurring ? recurHintText() : '매달 같은 날 자동으로 기록해요';
+    h.classList.toggle('on', !!formState.recurring);
+  }
+}
+function toggleFormRecurring(){
+  syncFormFromDOM();
+  formState.recurring = !formState.recurring;
+  renderForm();
+}
+
+function expenseGroups(){ return groups.filter(g => !['수입','저축'].includes(g[0])); }
+function groupsForType(type){
+  if(type === '수입') return groups.filter(g => g[0] === '수입');
+  if(type === '저축') return groups.filter(g => g[0] === '저축');
+  return expenseGroups();
+}
+function openModal(){ document.getElementById('modal').className = 'modal'; }
+function hideModal(){
+  const m = document.getElementById('modal');
+  m.className = 'hidden';
+  m.innerHTML = '';
+  formState.editingId = null;
+}
+
+function syncFormFromDOM(){
+  const d = document.getElementById('date');
+  const a = document.getElementById('amount');
+  const m = document.getElementById('memo');
+  const s = document.getElementById('sub');
+  if(d) formState.date = d.value;
+  if(a) formState.amount = a.value;
+  if(m) formState.memo = m.value;
+  if(s) formState.sub = s.value;
+}
+
+function showAdd(dateStr){
+  formState.editingId = null;
+  formState.type = '지출';
+  formState.date = dateStr || todayStr();
+  const exp = expenseGroups();
+  formState.group = exp.some(g => g[0] === '식비') ? '식비' : (exp[0] ? exp[0][0] : '기타');
+  formState.sub = '';
+  formState.amount = '';
+  formState.memo = '';
+  formState.recurring = false;
+  openModal();
+  renderForm();
+}
+
+function openEdit(id){
+  const tx = data.find(x => String(x.id) === String(id));
+  if(!tx){ toast('거래를 찾을 수 없어요.', 'warn'); render(); return; }
+  formState.editingId = tx.id;
+  formState.date = tx.date;
+  formState.type = tx.type;
+  formState.group = tx.group;
+  formState.sub = tx.sub || '';
+  formState.amount = commaAmount(tx.amount);
+  formState.memo = tx.memo || '';
+  formState.recurring = false;
+  openModal();
+  renderForm();
+}
+
+function setFormType(type){
+  syncFormFromDOM();
+  if(formState.type === type) return;
+  formState.type = type;
+  if(type === '수입'){
+    formState.group = '수입';
+  } else if(type === '저축'){
+    formState.group = '저축';
+  } else {
+    const exp = expenseGroups();
+    const stillValid = exp.some(g => g[0] === formState.group);
+    if(!stillValid) formState.group = exp.some(g => g[0] === '식비') ? '식비' : (exp[0] ? exp[0][0] : '기타');
+  }
+  formState.sub = '';
+  renderForm();
+}
+
+function setFormGroup(name){
+  syncFormFromDOM();
+  formState.group = name;
+  formState.sub = '';
+  renderForm();
+}
+
+function renderForm(){
+  const editing = formState.editingId != null;
+  const editTx = editing ? data.find(x => String(x.id) === String(formState.editingId)) : null;
+  const typeGroups = groupsForType(formState.type);
+  if(!typeGroups.some(g => g[0] === formState.group) && typeGroups[0]) formState.group = typeGroups[0][0];
+  const g = groups.find(x => x[0] === formState.group);
+  const subs = g ? (g[2] || []) : [];
+  const modal = document.getElementById('modal');
+  const recurBlock = editing
+    ? (editTx && editTx.recurringId != null ? `<div class="recur-note"><span>↻</span><span>이 달 내역만 수정돼요. 반복 기본값은 설정에서 바꿀 수 있어요.</span></div>` : '')
+    : `<div class="recurrow">
+        <div class="rlabel"><b>매달 반복</b><small id="recurHint" class="${formState.recurring ? 'on' : ''}">${esc(formState.recurring ? recurHintText() : '매달 같은 날 자동으로 기록해요')}</small></div>
+        <button type="button" class="switch ${formState.recurring ? 'on' : ''}" role="switch" aria-checked="${formState.recurring ? 'true' : 'false'}" aria-label="매달 반복" onclick="toggleFormRecurring()"></button>
+      </div>`;
+  modal.innerHTML = `<div class="sheet" role="dialog" aria-modal="true">
+    <div class="sheethead">${editing ? '수정하기' : '기록하기'}<button type="button" class="close" onclick="hideModal()" aria-label="닫기">×</button></div>
+    <div class="field"><label for="date">날짜</label><input id="date" type="date" value="${esc(formState.date)}" onchange="formState.date=this.value;refreshRecurringHint()"></div>
+    <div class="field"><label>구분</label>
+      <div class="typepick">
+        ${['지출','수입','저축'].map(t => `<button type="button" class="${formState.type === t ? 'sel' : ''}" data-type="${t}" onclick="setFormType(this.dataset.type)">${t}</button>`).join('')}
+      </div>
+    </div>
+    <div class="field"><label>카테고리</label>
+      <div class="catgrid">
+        ${typeGroups.map(x => `<button type="button" class="cattile ${formState.group === x[0] ? 'sel' : ''}" data-group="${esc(x[0])}" onclick="setFormGroup(this.dataset.group)">${bearIcon(x[0], x[1], 44)}<span>${esc(x[0])}</span></button>`).join('')}
+      </div>
+    </div>
+    <div class="field"><label for="sub">세부 항목 (선택)</label>
+      <select id="sub" onchange="formState.sub=this.value">
+        <option value="">${esc(formState.group)} 전체</option>
+        ${subs.map(s => `<option value="${esc(s)}" ${formState.sub === s ? 'selected' : ''}>${esc(s)}</option>`).join('')}
+      </select>
+    </div>
+    <div class="field"><label for="amount">금액</label><input id="amount" type="text" inputmode="numeric" autocomplete="off" placeholder="금액 입력" value="${esc(formState.amount)}" oninput="formatCommaInput(this)"></div>
+    <div class="field"><label for="memo">메모 (선택)</label><input id="memo" placeholder="간단한 메모" value="${esc(formState.memo)}"></div>
+    ${recurBlock}
+    <button type="button" class="primary" onclick="saveTx()">${editing ? '수정 완료' : '저장하기'}</button>
+    ${editing ? `<button type="button" class="secondary danger wide" onclick="askDeleteTx()">이 거래 삭제</button>` : ''}
+  </div>`;
+  modal.onclick = (e) => { if(e.target === modal) hideModal(); };
+}
+
+function saveTx(){
+  syncFormFromDOM();
+  const date = formState.date;
+  const amount = Math.round(parseAmount(formState.amount));
+  if(!date){ toast('날짜를 확인해주세요.', 'warn'); return; }
+  if(!Number.isFinite(amount) || amount < 1){ toast('금액을 1원 이상 입력해주세요.', 'warn'); return; }
+  const subEl = document.getElementById('sub');
+  const sub = subEl ? subEl.value : '';
+  const memo = String(formState.memo || '').trim();
+  if(formState.editingId != null){
+    const tx = data.find(x => String(x.id) === String(formState.editingId));
+    if(!tx){ toast('거래를 찾을 수 없어요.', 'warn'); hideModal(); render(); return; }
+    /* 수정하기: 이 달의 거래 한 건만 바꿈. 반복 템플릿은 건드리지 않음 */
+    Object.assign(tx, { date, type: formState.type, amount, group: formState.group, sub, memo });
+    storage.saveData(data);
+    month = date.slice(0, 7);
+    picked = date;
+    showAllTx = false;
+    hideModal();
+    render();
+    toast('거래를 수정했어요.');
+  } else {
+    const tx = { id: nextId(), type: formState.type, amount, group: formState.group, sub, date, memo };
+    let madeRecurring = false;
+    if(formState.recurring){
+      const tplId = nextRecurringId();
+      const startMonth = date.slice(0, 7);
+      recurring.push({
+        id: tplId,
+        type: formState.type,
+        amount,
+        group: formState.group,
+        sub,
+        memo,
+        dayOfMonth: Number(date.slice(8, 10)),
+        startMonth,
+        active: true,
+        createdAt: new Date().toISOString()
+      });
+      storage.saveRecurring(recurring);
+      tx.recurringId = tplId;
+      tx.recurringMonth = startMonth;
+      madeRecurring = true;
+    }
+    data.push(tx);
+    storage.saveData(data);
+    if(madeRecurring) syncRecurringForMonth(localMonthStr()); // 다른 달에 등록한 반복의 이번 달 내역이 빠져 있으면 지금 채움
+    month = date.slice(0, 7);
+    picked = date;
+    showAllTx = false;
+    hideModal();
+    render();
+    toast(madeRecurring ? `매달 ${tx.date.slice(8,10)}일 반복으로 기록했어요.` : '기록했어요.');
+  }
+}
+
+function askDeleteTx(){
+  const id = formState.editingId;
+  const tx = data.find(x => String(x.id) === String(id));
+  if(!tx) return;
+  showConfirm({
+    title: '거래를 삭제할까요?',
+    message: `${tx.date} · ${tx.sub || tx.group} · ${won(tx.amount)}\n삭제한 기록은 되돌릴 수 없어요.`,
+    okText: '삭제',
+    danger: true,
+    onOk: () => {
+      data = data.filter(x => String(x.id) !== String(id));
+      storage.saveData(data);
+      hideModal();
+      render();
+      toast('거래를 삭제했어요.');
+    }
+  });
+}
+
+/* =========================================================
+   8) 설정 · 카테고리 관리 · 백업/복원
+   ========================================================= */
+function showSettings(){
+  openModal();
+  document.getElementById('modal').innerHTML = `<div class="sheet" role="dialog" aria-modal="true">
+    <div class="sheethead">설정<button type="button" class="close" onclick="hideModal()" aria-label="닫기">×</button></div>
+    <div class="settingslist">
+      <div class="settingsline"><span>카테고리 관리</span><button type="button" class="secondary" onclick="showCategoryManager()">수정하기</button></div>
+      <div class="settingsline"><span>반복 거래 관리</span><button type="button" class="secondary" onclick="showRecurringManager()">관리하기</button></div>
+      <div class="settingsline"><span>데이터 백업</span><button type="button" class="secondary" onclick="backup()">JSON 저장</button></div>
+      <div class="settingsline"><span>엑셀(CSV) 저장</span><button type="button" class="secondary" onclick="exportCSV()">CSV 저장</button></div>
+      <div class="settingsline"><span>데이터 복원</span><label class="secondary" style="cursor:pointer">파일 선택<input type="file" accept="application/json" hidden onchange="restore(event)"></label></div>
+      <div class="settingsline"><span>저장된 거래</span><span class="settingsval">${data.length}건</span></div>
+      <div class="settingsline"><span>년월 범위</span><span class="settingsval">연도 제한 없이 선택 가능</span></div>
+      <div class="settingsline"><span>저장 위치</span><span class="settingsval muted">이 기기 브라우저</span></div>
+    </div>
+    <p class="muted" style="line-height:1.6;margin:14px 0 0">현재 버전은 기기 내부에 데이터를 저장합니다. 브라우저 데이터 삭제 전 백업 파일을 보관해주세요.</p>
+  </div>`;
+  const m = document.getElementById('modal');
+  m.onclick = (e) => { if(e.target === m) hideModal(); };
+}
+
+/* =========================================================
+   반복 거래 관리 (v11)
+   ========================================================= */
+function recurRowHTML(t){
+  const g = groups.find(x => x[0] === t.group);
+  const emoji = g ? g[1] : '🧾';
+  const label = t.sub || t.group;
+  return `<div class="recuritem" data-id="${esc(t.id)}">
+    <span class="recurleft">${bearIcon(t.group, emoji, 38)}
+      <span class="recurtext"><b>${esc(label)}</b><small>매달 ${t.dayOfMonth}일 · ${esc(t.type)} <span class="r-amt">${won(t.amount)}</span></small></span>
+    </span>
+    <button type="button" class="switch ${t.active ? 'on' : ''}" role="switch" aria-checked="${t.active ? 'true' : 'false'}" aria-label="${esc(label)} 반복 ${t.active ? '끄기' : '켜기'}" onclick="toggleRecurringActive(this.closest('.recuritem').dataset.id)"></button>
+    <button type="button" class="recurdel" onclick="askDeleteRecurring(this.closest('.recuritem').dataset.id)">삭제</button>
+  </div>`;
+}
+
+function showRecurringManager(){
+  const list = recurring.slice().sort((a, b) => String(a.startMonth).localeCompare(String(b.startMonth)) || a.dayOfMonth - b.dayOfMonth || (Number(a.id) || 0) - (Number(b.id) || 0));
+  document.getElementById('modal').innerHTML = `<div class="sheet" role="dialog" aria-modal="true">
+    <div class="sheethead">반복 거래 관리<button type="button" class="close" onclick="showSettings()" aria-label="뒤로">×</button></div>
+    <p class="muted" style="margin:2px 0 10px">매달 같은 날 자동으로 기록되는 거래예요. 꺼 두면 다음 달부터 추가되지 않고, 이미 기록된 내역은 그대로 남아요.</p>
+    ${list.length ? list.map(recurRowHTML).join('') : `<div class="empty" style="padding:22px 5px 18px"><div class="emptytitle">아직 반복 거래가 없어요</div><div class="emptysub">기록하기에서 '매달 반복'을 켜면 여기에 모여요</div></div>`}
+  </div>`;
+  const m = document.getElementById('modal');
+  m.onclick = (e) => { if(e.target === m) hideModal(); };
+}
+
+function toggleRecurringActive(id){
+  const t = recurring.find(x => String(x.id) === String(id));
+  if(!t) return;
+  t.active = !t.active;
+  storage.saveRecurring(recurring);
+  const added = t.active ? syncRecurringForMonth(month) : 0;
+  showRecurringManager();
+  render();
+  if(added) toast(`매달 반복 거래 ${added}건을 채웠어요.`);
+}
+
+function askDeleteRecurring(id){
+  const t = recurring.find(x => String(x.id) === String(id));
+  if(!t) return;
+  showConfirm({
+    title: '반복 거래를 삭제할까요?',
+    message: `매달 ${t.dayOfMonth}일 · ${t.sub || t.group} · ${won(t.amount)}\n앞으로 자동으로 추가되지 않아요. 이미 기록된 내역은 그대로 남아요.`,
+    okText: '삭제',
+    danger: true,
+    onOk: () => {
+      recurring = recurring.filter(x => String(x.id) !== String(id));
+      storage.saveRecurring(recurring);
+      showRecurringManager();
+      render();
+      toast('반복 거래를 삭제했어요.');
+    }
+  });
+}
+
+/* =========================================================
+   엑셀(CSV) 내보내기 (v11) — UTF-8 BOM, 수식 삽입 방지
+   ========================================================= */
+function csvEscape(v){
+  let s = String(v == null ? '' : v);
+  if(/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+  if(/[",\r\n]/.test(s)) s = '"' + s.replace(/"/g, '""') + '"';
+  return s;
+}
+function exportCSV(){
+  const sorted = data.slice().sort((a, b) => b.date.localeCompare(a.date) || (Number(b.id) || 0) - (Number(a.id) || 0));
+  const lines = [['날짜','구분','카테고리','세부항목','금액','메모','반복'].join(',')];
+  sorted.forEach(x => {
+    lines.push([
+      csvEscape(x.date),
+      csvEscape(x.type),
+      csvEscape(x.group),
+      csvEscape(x.sub),
+      String(Math.round(Number(x.amount) || 0)),
+      csvEscape(x.memo),
+      x.recurringId != null ? '반복' : ''
+    ].join(','));
+  });
+  const csv = '\uFEFF' + lines.join('\r\n') + '\r\n';
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = '몽글머니_내역_' + localDateStr() + '.csv';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  toast(`내역 ${sorted.length}건을 CSV로 저장했어요.`);
+}
+
+function showCategoryManager(){
+  document.getElementById('modal').innerHTML = `<div class="sheet" role="dialog" aria-modal="true">
+    <div class="sheethead">카테고리 관리<button type="button" class="close" onclick="showSettings()" aria-label="뒤로">×</button></div>
+    <p class="muted" style="margin:2px 0 10px">대분류와 세부 항목을 추가하거나 수정할 수 있어요.</p>
+    ${groups.map((g, i) => `<div class="catmgrrow">
+      <span class="catmgrleft">${bearIcon(g[0], g[1], 38)}<span><b>${esc(g[0])}</b><small>세부 항목 ${(g[2] || []).length}개</small></span></span>
+      <button type="button" class="secondary" onclick="editCategory(${i})">편집</button>
+    </div>`).join('')}
+    <button type="button" class="primary" style="margin-top:16px" onclick="editCategory(-1)">＋ 카테고리 추가</button>
+  </div>`;
+}
+
+function editCategory(index){
+  const g = index < 0 ? ['새 카테고리', '📌', []] : groups[index];
+  const isDefault = index >= 0 && !!iconCfg(g[0]);
+  document.getElementById('modal').innerHTML = `<div class="sheet" role="dialog" aria-modal="true">
+    <div class="sheethead">${index < 0 ? '카테고리 추가' : '카테고리 수정'}<button type="button" class="close" onclick="showCategoryManager()" aria-label="뒤로">×</button></div>
+    <div class="catpreview" id="catPreview">${bearIcon(g[0], g[1], 58)}</div>
+    <div class="field"><label for="catName">카테고리 이름</label><input id="catName" maxlength="20" value="${esc(g[0])}" placeholder="예: 쇼핑" oninput="updateCatPreview()"></div>
+    <div class="field"><label for="catIcon">아이콘 (이모지)</label><input id="catIcon" maxlength="4" value="${esc(g[1])}" placeholder="예: 🛍️" oninput="updateCatPreview()">
+      <p class="muted" style="margin:7px 2px 0">${isDefault ? '기본 카테고리는 전용 몽글 일러스트가 적용돼요. 이름을 바꾸면 이 이모지가 새 아이콘으로 쓰여요.' : '새 카테고리는 몽글 곰 귀 배지 안에 이 이모지가 표시돼요.'}</p>
+    </div>
+    <div class="field"><label for="catSubs">세부 항목 · 한 줄에 하나씩</label><textarea id="catSubs" rows="6" style="width:100%;border:1px solid var(--line);border-radius:12px;padding:12px;font:inherit;resize:vertical">${esc((g[2] || []).join('\n'))}</textarea></div>
+    <button type="button" class="primary" onclick="saveCategory(${index})">저장하기</button>
+    ${index >= 0 ? `<button type="button" class="secondary danger wide" onclick="deleteCategory(${index})">카테고리 삭제</button>` : ''}
+  </div>`;
+}
+
+function updateCatPreview(){
+  const nameEl = document.getElementById('catName');
+  const iconEl = document.getElementById('catIcon');
+  const prev = document.getElementById('catPreview');
+  if(!nameEl || !iconEl || !prev) return;
+  prev.innerHTML = bearIcon(nameEl.value.trim() || '새 카테고리', iconEl.value.trim() || '📌', 58);
+}
+
+function saveCategory(index){
+  const nameEl = document.getElementById('catName');
+  const iconEl = document.getElementById('catIcon');
+  const subsEl = document.getElementById('catSubs');
+  const name = nameEl.value.trim();
+  const icon = iconEl.value.trim() || '📌';
+  const subs = [...new Set(subsEl.value.split('\n').map(x => x.trim()).filter(Boolean))];
+  if(!name){ toast('카테고리 이름을 입력해주세요.', 'warn'); return; }
+  if(groups.some((g, i) => g[0] === name && i !== index)){ toast('이미 있는 카테고리 이름이에요.', 'warn'); return; }
+  if(index >= 0 && ['수입','저축'].includes(groups[index][0]) && groups[index][0] !== name){
+    toast('수입·저축 카테고리 이름은 바꿀 수 없어요.', 'warn');
+    return;
+  }
+  if(index < 0){
+    groups.push([name, icon, subs]);
+    toast('카테고리를 추가했어요.');
+  } else {
+    const old = groups[index][0];
+    groups[index] = [name, icon, subs];
+    if(old !== name){
+      data.forEach(x => { if(x.group === old) x.group = name; });
+      storage.saveData(data);
+      if(recurring.some(t => t.group === old)){
+        recurring.forEach(t => { if(t.group === old) t.group = name; });
+        storage.saveRecurring(recurring);
+      }
+    }
+    toast('카테고리를 저장했어요.');
+  }
+  storage.saveGroups(groups);
+  render();
+  showCategoryManager();
+}
+
+function deleteCategory(index){
+  const name = groups[index][0];
+  if(['수입','저축'].includes(name)){
+    toast('수입·저축은 거래 구분에 필요한 기본 카테고리예요.', 'warn');
+    return;
+  }
+  showConfirm({
+    title: `'${name}' 카테고리를 삭제할까요?`,
+    message: '기존 거래 기록은 그대로 남아요.',
+    okText: '삭제',
+    danger: true,
+    onOk: () => {
+      groups.splice(index, 1);
+      storage.saveGroups(groups);
+      render();
+      toast('카테고리를 삭제했어요.');
+      showCategoryManager();
+    }
+  });
+}
+
+function backup(){
+  const payload = { app: '몽글머니', version: 4, savedAt: new Date().toISOString(), data, groups, recurring };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = '몽글머니_백업_' + localDateStr() + '.json';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  toast('백업 파일을 내려받았어요.');
+}
+
+function restore(e){
+  const input = e.target;
+  const f = input.files && input.files[0];
+  input.value = '';
+  if(!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    let j;
+    try {
+      j = JSON.parse(r.result);
+      if(!j || !Array.isArray(j.data)) throw new Error('bad');
+    } catch(err){
+      toast('올바른 몽글머니 백업 파일이 아닙니다.', 'warn');
+      return;
+    }
+    const incoming = j.data.map(normalizeTx).filter(Boolean);
+    const hasRecurring = Array.isArray(j.recurring);
+    const incomingRecurring = hasRecurring ? j.recurring.map(normalizeRecurring).filter(Boolean) : null;
+    showConfirm({
+      title: '백업 파일로 복원할까요?',
+      message: `현재 거래 ${data.length}건이 백업 파일의 ${incoming.length}건으로 교체됩니다.` + (hasRecurring ? `\n반복 거래 규칙 ${incomingRecurring.length}개도 함께 복원돼요.` : ''),
+      okText: '복원',
+      danger: true,
+      onOk: () => {
+        data = incoming;
+        storage.saveData(data);
+        const restoredGroups = normalizeGroups(j.groups);
+        if(restoredGroups){ groups = restoredGroups; storage.saveGroups(groups); }
+        if(hasRecurring){ recurring = incomingRecurring; storage.saveRecurring(recurring); }
+        hideModal();
+        render();
+        toast('복원이 완료됐어요.');
+      }
+    });
+  };
+  r.readAsText(f);
+}
+
+/* =========================================================
+   9) 초기화
+   ========================================================= */
+document.getElementById('brandBear').innerHTML = bearIcon('', '', 38);
+document.getElementById('tabBearIcon').innerHTML = TAB_BEAR_SVG;
+if('serviceWorker' in navigator){
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+}
+syncRecurringForMonth(localMonthStr()); // 이번 달 반복 거래 자동 채우기 (v11)
+render();
+</script>
+</body>
+</html>
